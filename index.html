@@ -10,109 +10,659 @@
 <meta property="og:description" content="Instant missed-call text-back + AI front desk for plumbing, HVAC & roofing. $299/month. Free sample first.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nevermiss.facodex.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NeverMiss AI — Missed calls are lost jobs">
+<meta name="twitter:description" content="Instant missed-call text-back + AI front desk for plumbing, HVAC & roofing. $299/month. Free sample first.">
 <link rel="canonical" href="https://nevermiss.facodex.com/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"NeverMiss AI","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://nevermiss.facodex.com/","description":"Missed-call text-back, AI front desk, Google review management, short-video content and old-customer reactivation for plumbing, HVAC and roofing companies.","offers":{"@type":"Offer","price":"299","priceCurrency":"USD","description":"$299/month flat, free sample first"}}
 </script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0f172a;background:#f8fafc;line-height:1.55}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{padding:22px 0;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:22px}.logo span{color:#2563eb}
-.hero{text-align:center;padding:48px 0 32px}
-h1{font-size:44px;line-height:1.1;margin:0 0 16px}
-.sub{font-size:19px;color:#475569;max-width:680px;margin:0 auto 26px}
-.cta{display:inline-block;background:#2563eb;color:#fff;padding:15px 30px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px}
-.cta:hover{background:#1d4ed8}
-.note{color:#64748b;font-size:14px;margin-top:12px}
-video{width:100%;max-width:360px;border-radius:18px;box-shadow:0 18px 40px rgba(15,23,42,.18);margin:26px auto;display:block;background:#000}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:36px 0}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px}
-.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:#475569}
-section{padding:26px 0}h2{font-size:30px;text-align:center;margin:0 0 20px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.step{background:#eff6ff;border-radius:16px;padding:22px}.step b{color:#2563eb}
-.price{text-align:center;background:#0f172a;color:#fff;border-radius:20px;padding:38px 22px}
-.price .amt{font-size:52px;font-weight:800}
-.faq details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;margin:10px 0}
-form{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;display:grid;gap:12px;max-width:560px;margin:0 auto}
-input,select,textarea{padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;width:100%}
-button{background:#2563eb;color:#fff;border:0;padding:15px;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer}
-footer{text-align:center;color:#94a3b8;padding:34px 0;font-size:14px}
-@media(max-width:640px){h1{font-size:34px}}
+:root{
+  --ink:#070b16;--ink2:#0b1224;--panel:#0e1730;--line:rgba(148,178,255,.16);
+  --txt:#eef3ff;--mut:#9fb0d0;--mut2:#7286ab;
+  --blue:#2f7bff;--cyan:#22d3ee;--violet:#8b5cf6;--green:#34d399;--amber:#fbbf24;
+  --grad:linear-gradient(92deg,#38bdf8,#2f7bff 45%,#8b5cf6);
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--ink);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+::selection{background:#2f7bff;color:#fff}
+
+/* ---------- background fx ---------- */
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fx::before{content:"";position:absolute;inset:0;
+  background:
+   radial-gradient(720px 460px at 18% -6%,rgba(47,123,255,.42),transparent 62%),
+   radial-gradient(640px 420px at 86% 4%,rgba(139,92,246,.34),transparent 62%),
+   radial-gradient(520px 380px at 55% 108%,rgba(34,211,238,.20),transparent 65%)}
+.fx::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(148,178,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,178,255,.055) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.orb.a{width:340px;height:340px;background:#1d4ed8;top:-120px;left:-80px}
+.orb.b{width:280px;height:280px;background:#6d28d9;top:60px;right:-70px;animation-delay:-6s}
+@keyframes drift{from{transform:translateY(0) scale(1)}to{transform:translateY(46px) scale(1.12)}}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,22,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 22px rgba(47,123,255,.5)}
+.logo .mark svg{width:19px;height:19px}
+.logo em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:30px;color:var(--mut);font-size:15px;font-weight:500}
+.navlinks a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:700;border:0;cursor:pointer;
+  padding:14px 28px;border-radius:13px;font-size:16px;box-shadow:0 10px 32px rgba(47,123,255,.42);
+  transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(47,123,255,.55)}
+.btn.small{padding:10px 20px;font-size:15px;border-radius:11px}
+.btn.ghost{background:rgba(148,178,255,.08);border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+.btn.ghost:hover{background:rgba(148,178,255,.16)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:84px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(148,178,255,.07);
+  padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:#c7d6f5}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-.032em;font-weight:850;margin:24px 0 20px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:19px;color:var(--mut);max-width:540px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 16px}
+.hero-note{color:var(--mut2);font-size:14.5px;display:flex;gap:18px;flex-wrap:wrap}
+.hero-note span{display:inline-flex;align-items:center;gap:6px}
+.hero-note svg{width:15px;height:15px;stroke:var(--green)}
+
+/* phone mockup */
+.phone-stage{position:relative;display:flex;justify-content:center}
+.phone-glow{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(47,123,255,.45),transparent 65%);filter:blur(30px);top:50%;left:50%;transform:translate(-50%,-50%)}
+.phone{position:relative;width:308px;background:#0a0f1f;border:1px solid rgba(148,178,255,.28);border-radius:42px;padding:12px;
+  box-shadow:0 40px 90px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,255,255,.04);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-12px) rotate(.4deg)}}
+.screen{background:linear-gradient(180deg,#0d1528,#0a1020);border-radius:32px;overflow:hidden;height:596px;display:flex;flex-direction:column}
+.notch{width:110px;height:24px;background:#0a0f1f;border-radius:0 0 16px 16px;margin:0 auto;flex:none}
+.chat-head{padding:12px 18px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.chat-head b{font-size:15px;display:block;line-height:1.2}
+.chat-head small{color:var(--green);font-size:12px}
+.chat{flex:1;padding:14px 14px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+.msg{max-width:86%;padding:9px 12px;border-radius:17px;font-size:13px;line-height:1.42;opacity:0;transform:translateY(14px) scale(.96);
+  animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.msg.sys{align-self:center;background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.35);color:#fde68a;font-size:12px;font-weight:600;border-radius:999px;padding:6px 13px}
+.msg.ai{align-self:flex-start;background:#1b2a4d;border:1px solid rgba(148,178,255,.2);border-bottom-left-radius:5px}
+.msg.cust{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:5px}
+.msg .tag{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7dd3fc;margin-bottom:3px}
+.msg.booked{align-self:stretch;max-width:100%;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.45);border-radius:16px}
+.msg.booked b{color:#6ee7b7}
+@keyframes pop{to{opacity:1;transform:none}}
+.d1{animation-delay:.5s}.d2{animation-delay:1.5s}.d3{animation-delay:2.7s}.d4{animation-delay:3.9s}.d5{animation-delay:5.1s}.d6{animation-delay:6.3s}
+.typing{align-self:flex-start;background:#1b2a4d;border-radius:17px;border-bottom-left-radius:5px;padding:12px 15px;display:flex;gap:5px;opacity:0;animation:pop .4s forwards,hide .3s forwards;animation-delay:2.1s,2.65s}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8fb3e8;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes hide{to{opacity:0;height:0;padding:0;margin:-5px 0}}
+.chat-input{flex:none;margin:0 14px 16px;border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:var(--mut2);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.chat-input .send{width:28px;height:28px;border-radius:50%;background:var(--grad);display:grid;place-items:center}
+.chat-input .send svg{width:13px;height:13px}
+.float-card{position:absolute;background:rgba(14,23,48,.92);border:1px solid var(--line);border-radius:15px;padding:12px 16px;
+  box-shadow:0 22px 50px rgba(0,0,0,.5);backdrop-filter:blur(8px);font-size:13px;z-index:3}
+.float-card b{display:block;font-size:14.5px}
+.float-card small{color:var(--mut)}
+.fc1{top:64px;left:-16px;animation:floaty 7s ease-in-out infinite}
+.fc2{bottom:88px;right:-14px;animation:floaty 8s ease-in-out infinite;animation-delay:-3s}
+.fc-ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;margin-bottom:6px}
+.fc-ico svg{width:16px;height:16px}
+
+/* ---------- trust strip ---------- */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(148,178,255,.03);padding:26px 0}
+.trust p{text-align:center;color:var(--mut2);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.trades{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.trade{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(148,178,255,.05);
+  padding:10px 20px;border-radius:999px;font-weight:650;font-size:15.5px;transition:.2s}
+.trade:hover{border-color:rgba(56,189,248,.55);transform:translateY(-2px)}
+.trade svg{width:18px;height:18px;stroke:#38bdf8}
+
+/* ---------- sections ---------- */
+section{padding:88px 0;position:relative;scroll-margin-top:70px}
+.kicker{text-align:center;color:#38bdf8;font-weight:750;font-size:13.5px;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(32px,4.4vw,46px);letter-spacing:-.028em;line-height:1.12;text-align:center;margin:14px auto 16px;max-width:760px;font-weight:820}
+.lede{text-align:center;color:var(--mut);font-size:18px;max-width:640px;margin:0 auto 52px}
+
+/* pain stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:linear-gradient(180deg,rgba(148,178,255,.07),rgba(148,178,255,.02));border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 22px;text-align:center;transition:.25s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.5)}
+.stat .big{font-size:clamp(30px,3.6vw,42px);font-weight:850;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.stat p{color:var(--mut);font-size:15px;margin-top:8px}
+
+/* feature cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{position:relative;background:linear-gradient(180deg,rgba(148,178,255,.07),rgba(148,178,255,.02));
+  border:1px solid var(--line);border-radius:24px;padding:34px;overflow:hidden;transition:.28s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at var(--mx,50%) var(--my,0%),rgba(56,189,248,.16),transparent 65%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(56,189,248,.55);box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.card:hover::before{opacity:1}
+.card .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px;position:relative}
+.card .ico svg{width:27px;height:27px}
+.ico.c1{background:rgba(47,123,255,.16);border:1px solid rgba(47,123,255,.4)} .ico.c1 svg{stroke:#60a5fa}
+.ico.c2{background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.38)} .ico.c2 svg{stroke:#fbbf24}
+.ico.c3{background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.42)} .ico.c3 svg{stroke:#a78bfa}
+.ico.c4{background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.4)} .ico.c4 svg{stroke:#34d399}
+.card h3{font-size:21px;letter-spacing:-.015em;margin-bottom:9px;position:relative}
+.card p{color:var(--mut);font-size:16px;position:relative}
+.card .points{margin-top:16px;display:grid;gap:7px;position:relative}
+.card .points li{list-style:none;color:#c7d6f5;font-size:14.5px;display:flex;gap:9px;align-items:center}
+.card .points svg{width:15px;height:15px;stroke:var(--green);flex:none}
+
+/* demo video */
+.demo{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.demo h2,.demo .lede{text-align:left;margin-left:0}
+.demo .kicker{text-align:left}
+.video-shell{position:relative;width:300px}
+.video-shell::before{content:"";position:absolute;inset:-24px;background:radial-gradient(circle,rgba(139,92,246,.4),transparent 65%);filter:blur(26px)}
+video{position:relative;width:100%;border-radius:26px;border:1px solid rgba(148,178,255,.3);box-shadow:0 34px 80px rgba(0,0,0,.6);background:#000;display:block}
+.demo-list{display:grid;gap:16px;margin-top:8px}
+.demo-list li{list-style:none;display:flex;gap:14px;align-items:flex-start;color:var(--mut);font-size:16.5px}
+.demo-list b{color:var(--txt)}
+.demo-list .n{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(47,123,255,.16);border:1px solid rgba(47,123,255,.45);
+  color:#7dd3fc;font-weight:800;font-size:13.5px;display:grid;place-items:center;margin-top:2px}
+
+/* comparison */
+.compare{max-width:860px;margin:0 auto;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:rgba(148,178,255,.03)}
+.compare table{width:100%;border-collapse:collapse;font-size:16px}
+.compare th,.compare td{padding:19px 24px;text-align:left;border-bottom:1px solid var(--line)}
+.compare thead th{background:rgba(148,178,255,.07);font-size:15px}
+.compare thead th:last-child{background:linear-gradient(92deg,rgba(56,189,248,.22),rgba(139,92,246,.22));color:#fff}
+.compare td:last-child,.compare th:last-child{text-align:center;font-weight:750}
+.compare td:nth-child(2),.compare th:nth-child(2){text-align:center;color:var(--mut)}
+.compare .yes{color:var(--green);font-weight:800}
+.compare .no{color:#f87171}
+.compare tfoot td{background:rgba(47,123,255,.1);font-weight:800;font-size:17px;border-bottom:0}
+.compare tfoot td:last-child{background:var(--grad);color:#fff;font-size:20px}
+.compare-note{text-align:center;color:var(--mut2);font-size:14px;margin-top:16px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+.step{position:relative;border:1px solid var(--line);border-radius:24px;padding:36px 30px;background:linear-gradient(180deg,rgba(148,178,255,.06),transparent);transition:.25s}
+.step:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.5)}
+.step .num{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(180deg,rgba(125,211,252,.85),rgba(47,123,255,.08));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:20px;margin:14px 0 8px}
+.step p{color:var(--mut);font-size:15.5px}
+
+/* pricing */
+.price-card{max-width:640px;margin:0 auto;text-align:center;position:relative;border-radius:30px;padding:52px 40px;
+  background:linear-gradient(180deg,#101c3a,#0a1226);border:1px solid rgba(96,165,250,.4);
+  box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 90px rgba(47,123,255,.22)}
+.price-card::before{content:"";position:absolute;inset:0;border-radius:30px;padding:1px;
+  background:linear-gradient(135deg,rgba(56,189,248,.8),transparent 40%,transparent 60%,rgba(139,92,246,.8));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.price-tag{display:inline-block;background:var(--grad);color:#fff;font-size:13px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;padding:7px 16px;border-radius:999px}
+.amt{font-size:84px;font-weight:900;letter-spacing:-.045em;line-height:1;margin:24px 0 4px}
+.amt small{font-size:22px;font-weight:650;color:var(--mut);letter-spacing:0}
+.price-card>p{color:var(--mut);max-width:440px;margin:10px auto 26px}
+.includes{display:grid;grid-template-columns:1fr 1fr;gap:11px 22px;text-align:left;max-width:480px;margin:0 auto 32px}
+.includes li{list-style:none;display:flex;gap:10px;align-items:center;font-size:15.5px;color:#dbe7ff}
+.includes svg{width:17px;height:17px;stroke:var(--green);flex:none}
+.price-note{color:var(--mut2);font-size:14px;margin-top:18px}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.faq-item{border:1px solid var(--line);border-radius:17px;background:rgba(148,178,255,.03);overflow:hidden;transition:border-color .25s}
+.faq-item.open{border-color:rgba(56,189,248,.55)}
+.faq-q{width:100%;background:none;border:0;color:var(--txt);font:inherit;font-weight:700;font-size:17px;text-align:left;
+  padding:21px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .chev{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.faq-q .chev svg{width:14px;height:14px;stroke:#7dd3fc}
+.faq-item.open .chev{transform:rotate(180deg);background:rgba(47,123,255,.18)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 24px 22px;color:var(--mut);font-size:16px}
+
+/* form */
+.sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.sample-grid h2,.sample-grid .lede{text-align:left;margin-left:0}
+.sample-grid .kicker{text-align:left}
+.sample-points{display:grid;gap:15px;margin-top:6px}
+.sample-points li{list-style:none;display:flex;gap:13px;color:var(--mut);font-size:16.5px;align-items:flex-start}
+.sample-points b{color:var(--txt)}
+.sample-points svg{width:21px;height:21px;stroke:var(--green);flex:none;margin-top:3px}
+form{background:linear-gradient(180deg,rgba(148,178,255,.08),rgba(148,178,255,.03));border:1px solid rgba(96,165,250,.35);
+  border-radius:26px;padding:34px;display:grid;gap:13px;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+form h3{font-size:21px;letter-spacing:-.015em}
+form .fsub{color:var(--mut);font-size:14.5px;margin:-6px 0 6px}
+input,select{width:100%;padding:15px 17px;border-radius:13px;border:1px solid var(--line);
+  background:rgba(7,11,22,.65);color:var(--txt);font:inherit;font-size:16px;outline:none;transition:.2s}
+input::placeholder{color:var(--mut2)}
+input:focus,select:focus{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.16)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%239fb0d0' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 17px center}
+select:invalid{color:var(--mut2)}
+form .btn{justify-content:center;padding:17px;font-size:17px;margin-top:4px}
+.form-note{text-align:center;color:var(--mut2);font-size:13.5px}
+.form-note a{color:#7dd3fc;font-weight:600}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:52px 0 110px;background:rgba(148,178,255,.02)}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.foot p{color:var(--mut2);font-size:14.5px;max-width:420px;margin-top:12px}
+.foot-links{display:flex;gap:26px;color:var(--mut);font-size:15px;font-weight:550;flex-wrap:wrap}
+.foot-links a:hover{color:#fff}
+.copy{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut2);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* sticky mobile cta */
+.sticky-cta{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none;gap:10px;
+  background:rgba(10,16,34,.88);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px}
+.sticky-cta a{flex:1;text-align:center;padding:14px 6px;border-radius:12px;font-weight:750;font-size:15px}
+.sticky-cta .call{background:rgba(148,178,255,.1);border:1px solid var(--line)}
+.sticky-cta .go{background:var(--grad);color:#fff;flex:1.5}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:64px}
+  .hero{padding:56px 0 64px}
+  .sub{max-width:100%}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .demo,.sample-grid{grid-template-columns:1fr;gap:44px}
+  .video-shell{margin:0 auto}
+  .navlinks{display:none}
+  .fc1{left:0}.fc2{right:0}
+}
+@media(max-width:640px){
+  section{padding:64px 0}
+  .cards,.steps{grid-template-columns:1fr}
+  .includes{grid-template-columns:1fr}
+  .compare th,.compare td{padding:15px 14px;font-size:14.5px}
+  .amt{font-size:66px}
+  .price-card{padding:42px 24px}
+  form{padding:26px 20px}
+  .sticky-cta{display:flex}
+  .hero-ctas .btn{flex:1;justify-content:center;white-space:nowrap;font-size:15px;padding:15px 10px}
+  .phone{width:min(308px,88vw)}
+  .screen{height:572px}
+  .float-card{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .msg,.typing{opacity:1;transform:none}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><div class="logo">NeverMiss <span>AI</span></div><a class="cta" href="#sample" style="padding:10px 18px;font-size:15px">Get free sample</a></header>
 
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+      NeverMiss&nbsp;<em>AI</em>
+    </a>
+    <nav class="navlinks">
+      <a href="#system">System</a><a href="#demo">Demo</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="#sample">Get free sample</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
 <div class="hero">
-<h1>Missed calls are lost jobs.</h1>
-<p class="sub">When your crew is on a roof or under a sink, callers who hit voicemail call your competitor next. NeverMiss AI texts them back instantly, answers with an AI front desk, and hands you the lead.</p>
-<a class="cta" href="#sample">Get my free sample</a>
-<p class="note">Built for plumbing, HVAC &amp; roofing companies · $299/month flat · No setup fee</p>
-<video controls playsinline preload="metadata" src="nevermiss-demo.mp4"></video>
+  <div class="fx"><div class="orb a"></div><div class="orb b"></div></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> AI front desk for home-service pros</span>
+      <h1>Missed calls<br>are <span class="hl">lost jobs.</span></h1>
+      <p class="sub">You're on a roof, under a sink, or elbow-deep in a furnace. The phone rings out — and that homeowner calls your competitor next. NeverMiss AI texts them back in seconds, answers with an AI front desk, and hands you the booked lead.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#sample">Get my free sample
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#demo">▶&nbsp; Watch 28s demo</a>
+      </div>
+      <div class="hero-note">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>$299/month flat</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No setup fee</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Free sample in 48 hours</span>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone-glow"></div>
+      <div class="float-card fc1">
+        <span class="fc-ico" style="background:rgba(251,191,36,.16)"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/><line x1="2" y1="2" x2="22" y2="22"/></svg></span>
+        <b>Missed call caught</b><small>Text-back sent in seconds</small>
+      </div>
+      <div class="float-card fc2">
+        <span class="fc-ico" style="background:rgba(52,211,153,.16)"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span>
+        <b>Job booked ✓</b><small>Lead sent straight to you</small>
+      </div>
+
+      <div class="phone" aria-label="Demo: missed call text-back conversation">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="chat-head">
+            <div class="avatar">R</div>
+            <div><b>RapidFlow Plumbing</b><small>● NeverMiss AI on duty</small></div>
+          </div>
+          <div class="chat">
+            <div class="msg sys d1">📞 Missed call · Sat 7:42 PM</div>
+            <div class="msg ai d2"><span class="tag">Auto text-back · 8 sec later</span>Hi, this is RapidFlow Plumbing — sorry we missed your call! How can we help?</div>
+            <div class="typing"><i></i><i></i><i></i></div>
+            <div class="msg cust d3">Water heater is leaking all over the garage 😬</div>
+            <div class="msg ai d4"><span class="tag">AI front desk</span>Sorry to hear that. I can book a tech tomorrow at 8 AM or 10 AM — which works better?</div>
+            <div class="msg cust d5">8 AM please. 1420 Oak St.</div>
+            <div class="msg booked d6"><b>✓ Booked — Sun 8:00 AM</b><br>Water heater leak · 1420 Oak St<br><span style="color:#9fb0d0;font-size:12px">Owner notified with full job details</span></div>
+          </div>
+          <div class="chat-input">Text message
+            <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
+<!-- ================= TRUST STRIP ================= -->
+<div class="trust">
+  <div class="wrap">
+    <p>Built for the trades that can't afford to miss a call</p>
+    <div class="trades">
+      <span class="trade"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>Plumbing</span>
+      <span class="trade"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3M12 2l2 3M12 22l-2-3M12 22l2-3"/></svg>HVAC</span>
+      <span class="trade"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg>Roofing</span>
+      <span class="trade"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Electrical</span>
+      <span class="trade"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>24/7 coverage</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAIN ================= -->
 <section>
-<h2>One system. Four ways to win more jobs.</h2>
-<div class="grid">
-<div class="card"><h3>📞 AI front desk + missed-call text-back</h3><p>Every missed call gets an instant text. The AI answers questions, collects job details and books the visit — nights and weekends included.</p></div>
-<div class="card"><h3>⭐ Google review management</h3><p>Automatic review requests after each job and a reply to every review, so your rating beats the company down the street.</p></div>
-<div class="card"><h3>🎬 Short-video content</h3><p>Monthly short-video scripts and content for your trade, so homeowners see you before they need you.</p></div>
-<div class="card"><h3>🔁 Old-customer reactivation</h3><p>Seasonal reminders and win-back campaigns that turn your past customer list into repeat jobs.</p></div>
+  <div class="wrap">
+    <p class="kicker reveal">The math hurts</p>
+    <h2 class="reveal">Every ring you miss is revenue<br>walking to a competitor</h2>
+    <p class="lede reveal">Homeowners with a burst pipe or a dead furnace don't leave voicemails. They call the next company on Google — and that company gets the job.</p>
+    <div class="stats">
+      <div class="stat reveal"><div class="big">1 call</div><p>missed = 1 job lost. The caller rarely tries you twice.</p></div>
+      <div class="stat reveal"><div class="big">Seconds</div><p>is all it takes for a caller to tap the next listing instead.</p></div>
+      <div class="stat reveal"><div class="big">Nights<br>&amp; weekends</div><p>when emergencies happen — and when your office is closed.</p></div>
+      <div class="stat reveal"><div class="big">1 job</div><p>a month saved covers NeverMiss several times over.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYSTEM ================= -->
+<section id="system" style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker reveal">The NeverMiss system</p>
+    <h2 class="reveal">One system. Four ways<br>to win more jobs.</h2>
+    <p class="lede reveal">Not four subscriptions, four logins and four bills. One done-for-you system that catches, books, and brings back customers.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ico c1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></div>
+        <h3>AI front desk + missed-call text-back</h3>
+        <p>Every missed call gets an instant text. The AI answers questions, collects job details and books the visit — while you're still on the tools.</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Instant text-back, 24/7</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Books jobs, sends you the lead</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Works with your existing number</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico c2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h3>Google review management</h3>
+        <p>Automatic review requests after every job and a thoughtful reply to every review — so your rating beats the company down the street.</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Review requests on autopilot</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Every review answered</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bad reviews handled, not ignored</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico c3"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9.5 15.5 12 10 14.5" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Short-video content</h3>
+        <p>Monthly short-video scripts and content for your trade, so homeowners in your area see your name before they ever need you.</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Scripts written for your trade</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Local topics homeowners search</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No filming crew required</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico c4"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg></div>
+        <h3>Old-customer reactivation</h3>
+        <p>Seasonal reminders and win-back campaigns that turn your past customer list — the cheapest leads you own — into repeat jobs.</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tune-up &amp; seasonal reminders</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Win-back offers that get replies</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Repeat jobs, zero ad spend</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section id="demo" style="padding-top:20px">
+  <div class="wrap demo">
+    <div>
+      <p class="kicker reveal">See it work</p>
+      <h2 class="reveal">From missed call to booked job in under a minute</h2>
+      <p class="lede reveal">This 28-second demo shows exactly what your customer experiences — and what lands on your phone.</p>
+      <ul class="demo-list">
+        <li class="reveal"><span class="n">1</span><span><b>Call missed.</b> You're on a job. The caller would normally hang up and dial your competitor.</span></li>
+        <li class="reveal"><span class="n">2</span><span><b>Instant text-back.</b> Seconds later they get a friendly text from your business, and the AI front desk takes over.</span></li>
+        <li class="reveal"><span class="n">3</span><span><b>Job booked.</b> Details collected, time confirmed, and the lead is sent straight to you.</span></li>
+      </ul>
+    </div>
+    <div class="video-shell reveal">
+      <video controls playsinline preload="metadata" src="nevermiss-demo.mp4"></video>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="compare" style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker reveal">Do the math</p>
+    <h2 class="reveal">Buying these one by one<br>costs a fortune</h2>
+    <p class="lede reveal">Answering services, review tools, content help and reactivation campaigns are usually sold separately — each with its own monthly bill.</p>
+    <div class="compare reveal">
+      <table>
+        <thead><tr><th>What you get</th><th>Bought separately</th><th>NeverMiss AI</th></tr></thead>
+        <tbody>
+          <tr><td>Missed-call text-back + AI front desk</td><td>$149–$275/mo</td><td class="yes">✓ Included</td></tr>
+          <tr><td>Google review management</td><td>$149–$275/mo</td><td class="yes">✓ Included</td></tr>
+          <tr><td>Short-video content</td><td>$149–$275/mo</td><td class="yes">✓ Included</td></tr>
+          <tr><td>Old-customer reactivation</td><td>$149–$275/mo</td><td class="yes">✓ Included</td></tr>
+          <tr><td>Setup fees &amp; contracts</td><td class="no">Often extra</td><td class="yes">None · month to month</td></tr>
+          <tr><td>Free sample before you pay</td><td class="no">Rarely</td><td class="yes">✓ Always</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td>$596–$1,100/mo</td><td>$299/mo flat</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="compare-note">Separate-tool ranges reflect typical done-for-you service pricing for each piece. NeverMiss is one flat price for all four.</p>
+  </div>
+</section>
+
+<!-- ================= STEPS ================= -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker reveal">Zero risk to start</p>
+    <h2 class="reveal">Free sample first.<br>Pay only if it works.</h2>
+    <p class="lede reveal">We prove it on your own business before you spend a dollar.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Tell us about your company</h3><p>Business name, trade and city — that's all we need. Takes under a minute, no card required.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Get your free sample in 48 hours</h3><p>A missed-call text-back demo with your business name, 3 Google review replies in your voice, and 1 short-video script for your trade.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Like it? We switch it on</h3><p>The full system goes live for $299/month, month to month. Don't like the sample? Pay nothing and walk away.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" style="padding-top:20px">
+  <div class="fx"><div class="orb b" style="top:10%"></div></div>
+  <div class="wrap">
+    <p class="kicker reveal">Simple pricing</p>
+    <h2 class="reveal">Everything included.<br>One flat price.</h2>
+    <p class="lede reveal">No tiers to decode, no per-call surprises, no setup fee.</p>
+    <div class="price-card reveal">
+      <span class="price-tag">NeverMiss AI · All-in</span>
+      <div class="amt">$299<small>/month</small></div>
+      <p>One extra job a month pays for it several times over. Everything below is included from day one:</p>
+      <ul class="includes">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Missed-call text-back</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>AI front desk, 24/7</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Google review management</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Short-video content</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Old-customer reactivation</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Free sample before paying</li>
+      </ul>
+      <a class="btn" href="#sample" style="padding:17px 38px;font-size:17px">Start with the free sample</a>
+      <p class="price-note">Month to month · Cancel anytime · No setup fee</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker reveal">Questions</p>
+    <h2 class="reveal">Before you ask</h2>
+    <p class="lede reveal">Straight answers, no sales script.</p>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-q">Do I need to change my phone number?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a"><p>No. NeverMiss works alongside your existing business number. Your customers keep calling the number they already know — we catch the calls you can't answer.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">What trades is this for?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a"><p>Plumbing, HVAC and roofing companies first — businesses where one missed call can mean a lost job worth hundreds or thousands of dollars. Other home-service trades are welcome too; tell us yours in the form.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">What exactly is in the free sample?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a"><p>A missed-call text-back demo made with your business name, 3 Google review replies written in your voice, and 1 short-video script for your trade. Delivered within 48 hours, no card required, no obligation.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">How fast does the text-back go out?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a"><p>Within seconds of the missed call — while the homeowner is still deciding who to call next. Speed is the whole point: the first company to respond usually wins the job.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Is there a contract or setup fee?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a"><p>Neither. It's $299/month flat, month to month, cancel anytime. We'd rather earn the renewal every month than lock you in.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">What if I already have an answering service?<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a"><p>NeverMiss covers the gaps they don't: instant texting (how homeowners actually prefer to communicate), review management, content and reactivation — four systems in one flat price instead of one answering bill.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAMPLE FORM ================= -->
+<section id="sample" style="padding-top:20px">
+  <div class="fx"><div class="orb a" style="top:20%"></div></div>
+  <div class="wrap sample-grid">
+    <div>
+      <p class="kicker reveal">Free sample · 48 hours</p>
+      <h2 class="reveal">See it working for your company — before you pay</h2>
+      <p class="lede reveal">Fill this in and we'll build your sample by hand. No card, no contract, no pressure.</p>
+      <ul class="sample-points">
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Missed-call demo</b> with your business name on it</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>3 review replies</b> written in your voice</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>1 short-video script</b> for your trade and city</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Delivered within 48 hours</b> — keep it either way</span></li>
+      </ul>
+    </div>
+    <form id="sampleForm" class="reveal">
+      <h3>Get your free sample</h3>
+      <p class="fsub">Takes under a minute. We'll reply from facodex8@gmail.com.</p>
+      <input name="business" placeholder="Business name *" required autocomplete="organization">
+      <select name="trade" required>
+        <option value="">Your trade *</option>
+        <option>Plumbing</option><option>HVAC</option><option>Roofing</option>
+        <option>Electrical</option><option>Other home services</option>
+      </select>
+      <input name="city" placeholder="City &amp; state *" required autocomplete="address-level2">
+      <input name="email" type="email" placeholder="Your email *" required autocomplete="email">
+      <input name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel">
+      <input name="website" placeholder="Website or Google profile link (optional)">
+      <button class="btn" type="submit">Send my free sample
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-note">Submitting opens your email app addressed to our team — just hit send.<br>Prefer email? <a href="mailto:facodex8@gmail.com">facodex8@gmail.com</a> · <a href="tel:+19432351780">+1 (943) 235-1780</a></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+          NeverMiss&nbsp;<em>AI</em>
+        </a>
+        <p>The done-for-you system that catches missed calls, books jobs, manages reviews and brings old customers back — for plumbing, HVAC &amp; roofing companies.</p>
+      </div>
+      <nav class="foot-links">
+        <a href="#system">System</a><a href="#demo">Demo</a><a href="#compare">Compare</a>
+        <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#sample">Free sample</a>
+      </nav>
+    </div>
+    <div class="copy">
+      <span>© NeverMiss AI · nevermiss.facodex.com</span>
+      <span><a href="mailto:facodex8@gmail.com">facodex8@gmail.com</a> · <a href="tel:+19432351780">+1 (943) 235-1780</a></span>
+      <span>Demo shown is an example. Results depend on your market and call volume.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="call" href="tel:+19432351780">Call us</a>
+  <a class="go" href="#sample">Get free sample</a>
 </div>
-</section>
 
-<section>
-<h2>Free sample first. Pay only if it works.</h2>
-<div class="steps">
-<div class="step"><b>Step 1</b><p>Tell us your business name, trade and city below.</p></div>
-<div class="step"><b>Step 2</b><p>Within 48 hours we send a sample made for your company: missed-call text-back demo, 3 review replies, 1 video script.</p></div>
-<div class="step"><b>Step 3</b><p>Like it? We switch the full system on for $299/month. Don't like it? Pay nothing.</p></div>
-</div>
-</section>
-
-<section>
-<div class="price">
-<div class="amt">$299<span style="font-size:20px">/month</span></div>
-<p>Everything included. One extra job a month pays for it several times over.<br>Comparable tools charge $149–$275/month for just one of these pieces.</p>
-<a class="cta" href="#sample">Start with the free sample</a>
-</div>
-</section>
-
-<section class="faq">
-<h2>Questions</h2>
-<details><summary><b>Do I need to change my phone number?</b></summary><p>No. NeverMiss works alongside your existing business number.</p></details>
-<details><summary><b>What trades is this for?</b></summary><p>Plumbing, HVAC and roofing companies — businesses where one missed call can mean a lost job worth hundreds or thousands of dollars.</p></details>
-<details><summary><b>What does the free sample include?</b></summary><p>A missed-call text-back demo with your business name, 3 Google review replies in your voice, and 1 short-video script for your trade. Delivered within 48 hours, no card required.</p></details>
-<details><summary><b>Is there a contract?</b></summary><p>Month to month. Cancel anytime.</p></details>
-</section>
-
-<section id="sample">
-<h2>Get your free sample</h2>
-<form id="sampleForm">
-<input name="business" placeholder="Business name *" required>
-<select name="trade" required>
-<option value="">Your trade *</option><option>Plumbing</option><option>HVAC</option><option>Roofing</option><option>Other home services</option>
-</select>
-<input name="city" placeholder="City &amp; state *" required>
-<input name="email" type="email" placeholder="Your email *" required>
-<input name="phone" placeholder="Phone (optional)">
-<input name="website" placeholder="Website or Google profile link (optional)">
-<button type="submit">Send my free sample</button>
-<p class="note" style="text-align:center">Submitting opens your email app addressed to our team — just hit send. Or email us directly: facodex8@gmail.com</p>
-</form>
-</section>
-
-<footer>NeverMiss AI · nevermiss.facodex.com · facodex8@gmail.com<br>Demo shown is an example. Results depend on your market and call volume.</footer>
-</div>
 <script>
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(function(item){
+  var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+  q.addEventListener('click',function(){
+    var open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(o){
+      o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0';
+    });
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+});
+// Reveal on scroll
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+// Card spotlight follows cursor
+document.querySelectorAll('.card').forEach(function(card){
+  card.addEventListener('pointermove',function(e){
+    var r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+// Free sample form -> mailto
 document.getElementById('sampleForm').addEventListener('submit',function(e){
-e.preventDefault();
-var f=new FormData(e.target);
-var body='Business: '+f.get('business')+'\nTrade: '+f.get('trade')+'\nCity: '+f.get('city')+'\nEmail: '+f.get('email')+'\nPhone: '+(f.get('phone')||'')+'\nWebsite: '+(f.get('website')||'')+'\n\nPlease send my free NeverMiss AI sample.';
-window.location.href='mailto:facodex8@gmail.com?subject='+encodeURIComponent('Free sample request — '+f.get('business'))+'&body='+encodeURIComponent(body);
+  e.preventDefault();
+  var f=new FormData(e.target);
+  var body='Business: '+f.get('business')+'\nTrade: '+f.get('trade')+'\nCity: '+f.get('city')+'\nEmail: '+f.get('email')+'\nPhone: '+(f.get('phone')||'')+'\nWebsite: '+(f.get('website')||'')+'\n\nPlease send my free NeverMiss AI sample.';
+  window.location.href='mailto:facodex8@gmail.com?subject='+encodeURIComponent('Free sample request — '+f.get('business'))+'&body='+encodeURIComponent(body);
 });
 </script>
 </body>
